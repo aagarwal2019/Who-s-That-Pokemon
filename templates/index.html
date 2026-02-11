@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Who's That Pokémon?</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Who's That Pokémon?</h1>
+
+        <div class="score-board">
+            <p><strong>Score:</strong> {{ score }}</p>
+            <p><strong>Attempts:</strong> {{ attempts }}/5</p>
+        </div>
+
+        {% if image %}
+        <div class="image-container">
+            <img src="{{ image }}" alt="Pokemon" class="pokemon-image">
+        </div>
+        {% endif %}
+
+        <div class="hints-section">
+            <h3>💡 Hints:</h3>
+            {% for hint in hints %}
+            <p class="hint">{{ hint }}</p>
+            {% endfor %}
+        </div>
+
+        {% if not game_over %}
+        <form method="POST" class="guess-form">
+            <input type="text" name="guess" placeholder="Enter Pokémon name" required autofocus>
+            <button type="submit">Guess</button>
+        </form>
+        {% endif %}
+
+        {% if message %}
+        <div class="message {% if won %}win{% else %}loss{% endif %}">
+            <p>{{ message }}</p>
+        </div>
+        {% endif %}
+
+        {% if game_over %}
+        <form method="POST" action="/reset" class="replay-form">
+            <button type="submit" class="replay-btn">Play Again</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>
